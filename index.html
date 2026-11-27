@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving">
+  <meta property="og:title" content="DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving">
+  <meta property="og:description" content="One world action model acts as policy, simulator and evaluator, and improves itself through failure mining and joint post-training.">
+  <meta property="og:image" content="static/images/framework.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="DriveRSI, world action model, recursive self-improvement, end-to-end autonomous driving, NAVSIM, HUGSIM">
+  <title>DriveRSI</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/driversi.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=jVlRiUEAAAAJ" target="_blank">Zhenjie Yang</a><sup>2*</sup>,</span>
+            <span class="author-block"><a href="https://github.com/XinQijj" target="_blank">Xinqi Wang</a><sup>1*</sup>,</span>
+            <span class="author-block"><a href="https://github.com/hctian713" target="_blank">Haochen Tian</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://wcj-bert.github.io/" target="_blank">Caojun Wang</a><sup>2</sup>,</span>
+            <span class="author-block"><a href="https://sherrylone.github.io/" target="_blank">Shaofeng Zhang</a><sup>3</sup>,</span>
+            <span class="author-block"><a href="https://jiaxiaosong1002.github.io/" target="_blank">Xiaosong Jia</a><sup>1&dagger;</sup></span>
+          </div>
+          <div class="is-size-6 publication-authors affiliations">
+            <span class="author-block"><sup>1</sup>Fudan University</span>
+            <span class="author-block"><sup>2</sup>The University of Hong Kong</span>
+            <span class="author-block"><sup>3</sup>University of Science and Technology of China</span>
+          </div>
+          <div class="is-size-7 author-notes">
+            <span><sup>*</sup>Equal contribution</span>
+            <span><sup>&dagger;</sup>Corresponding author</span>
+          </div>
+          <div class="publication-links">
+            <span class="link-block">
+              <a class="external-link button is-normal is-rounded is-dark" disabled aria-disabled="true" title="Coming soon">
+                <span class="icon"><i class="ai ai-arxiv"></i></span><span>Paper (coming soon)</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/DriveRSI/DriveRSI" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://huggingface.co/DriveRSI/DriveRSI" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">&#129303;</span><span>Models</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#videos" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-video"></i></span><span>Videos</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline controls preload="auto" width="100%">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered caption">
+        Zero-shot closed-loop driving of <b>DriveRSI</b> on HUGSIM, with a single trajectory per step and no video generation at test time.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            World action models (WAMs) generate ego trajectories together with future scene dynamics, enabling them to
+            anticipate the consequences of driving decisions. However, existing WAMs do not use their imagination for
+            self-improvement: it serves only action generation, and post-training in driving relies on external rewards
+            derived from hand-designed rules or separate simulators. Inspired by recursive self-improvement (RSI) in
+            LLM-based agents, we present <b>DriveRSI</b>, an RSI framework built around a single WAM with a
+            mixture-of-transformers (MoT) architecture. The WAM uses role-specific transformer weights and a joint
+            attention for three roles: a <b>policy</b> that proposes candidate trajectories, a <b>simulator</b> that
+            imagines the future associated with each trajectory, and an <b>evaluator</b> that assesses each candidate
+            together with its imagined future.
+          </p>
+          <p>
+            DriveRSI improves itself iteratively through a <b>failure-set-driven</b> two-step process:
+            <b>Failure Mining</b> and <b>Joint Post-Training</b>. Specifically, it first probes the model on the training
+            scenes and collects those on which it still fails, and then post-trains the policy on these scenes with Group
+            Relative Policy Optimization (GRPO), while the evaluator is trained jointly with the policy on the same
+            candidates and corresponding imagined futures. Each round re-selects the failure sets, increases the
+            exploration strength and refines the evaluator, so that the model also improves its own improvement process.
+          </p>
+          <p>
+            With a single trajectory and no video generation at inference time, DriveRSI achieves state-of-the-art results
+            on four benchmarks: NAVSIM <code>navtest</code> with 92.1 PDMS (v1) and 91.8 EPDMS (v2), <code>navhard</code>
+            with 40.1 two-stage EPDMS, and HUGSIM with a zero-shot closed-loop HD-Score of 45.1.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <figure class="method-figure">
+      <img src="static/images/framework.png" alt="Overview of DriveRSI">
+      <p class="caption"><b>Overview of DriveRSI.</b> (a) The policy, the simulator and the evaluator share a causally
+        masked joint attention. (b) Step I (Failure Mining) probes the training scenes and selects the failure sets of
+        the three roles; Step II (Joint Post-Training) samples candidates for each scene, imagines their futures, and
+        post-trains the policy with Flow-GRPO and the evaluator on the same candidates.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <div class="table-container">
+      <table class="table is-fullwidth results">
+        <thead>
+          <tr>
+            <th></th>
+            <th>NAVSIM <code>navtest</code><br>PDMS (v1)</th>
+            <th>NAVSIM <code>navtest</code><br>EPDMS (v2)</th>
+            <th>NAVSIM <code>navhard</code><br>two-stage EPDMS (v2)</th>
+            <th>HUGSIM<br>HD-Score (zero-shot)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>DriveRSI</b></td>
+            <td>92.0</td>
+            <td>91.7</td>
+            <td>36.4</td>
+            <td>38.8</td>
+          </tr>
+          <tr class="ours">
+            <td><b>DriveRSI-Scale</b></td>
+            <td><b>92.1</b> <span class="who">92.2 best-of-8</span></td>
+            <td><b>91.8</b></td>
+            <td><b>40.1</b></td>
+            <td><b>45.1</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Single trajectory unless noted. DriveRSI is trained on <code>navtrain</code>; DriveRSI-Scale also uses
+      the synthetic scenes of SimScale.</p>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Zero-shot Closed-loop Driving on HUGSIM</h2>
+    <div class="video-grid">
+      <div class="video-item">
+        <video autoplay muted loop playsinline controls preload="metadata"><source src="static/videos/hugsim_nuscenes.mp4" type="video/mp4"></video>
+        <p class="caption">nuScenes</p>
+      </div>
+      <div class="video-item">
+        <video autoplay muted loop playsinline controls preload="metadata"><source src="static/videos/hugsim_kitti_street.mp4" type="video/mp4"></video>
+        <p class="caption">KITTI-360: narrow street</p>
+      </div>
+      <div class="video-item">
+        <video autoplay muted loop playsinline controls preload="metadata"><source src="static/videos/hugsim_kitti_turn.mp4" type="video/mp4"></video>
+        <p class="caption">KITTI-360: turn</p>
+      </div>
+      <div class="video-item">
+        <video autoplay muted loop playsinline controls preload="metadata"><source src="static/videos/hugsim_pandaset.mp4" type="video/mp4"></video>
+        <p class="caption">PandaSet</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{yang2026driversi,
+  title   = {DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving},
+  author  = {Yang, Zhenjie and Wang, Xinqi and Tian, Haochen and Wang, Caojun and Zhang, Shaofeng and Jia, Xiaosong},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+            adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. It is licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+body {
+  color: #4a4a4a;
+  background: #ffffff;
+}
+
+.title,
+.publication-title {
+  color: #363636;
+  font-family: 'Google Sans', sans-serif;
+}
+
+.section {
+  padding: 2.5rem 1.5rem;
+}
+
+.hero-body {
+  padding-bottom: 1.5rem;
+}
+
+.publication-authors .author-block {
+  color: #209cee;
+}
+
+.publication-authors.affiliations .author-block {
+  color: #4a4a4a;
+  margin: 0 0.4rem;
+}
+
+.author-notes {
+  color: #7a7a7a;
+  margin-top: 0.5rem;
+}
+
+.author-notes span {
+  margin: 0 0.4rem;
+}
+
+.publication-links {
+  margin-top: 1rem;
+}
+
+.button.is-dark {
+  background-color: #363636;
+}
+
+.button.is-dark:hover {
+  background-color: #2f2f2f;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+}
+
+.teaser video {
+  border-radius: 8px;
+  background: #000;
+}
+
+.caption {
+  font-size: 15px;
+  color: #4a4a4a;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+
+.method-figure {
+  text-align: center;
+}
+
+.method-figure img {
+  width: 100%;
+}
+
+.method-figure .caption {
+  text-align: justify;
+}
+
+.results th,
+.results td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.results th:first-child,
+.results td:first-child {
+  text-align: left !important;
+}
+
+.results th {
+  color: #363636;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.results tr.ours {
+  background: #f5f5f5;
+}
+
+.results .who {
+  display: block;
+  font-size: 12px;
+  color: #7a7a7a;
+}
+
+.note {
+  font-size: 14px;
+  color: #7a7a7a;
+  text-align: center;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.video-item video {
+  width: 100%;
+  border-radius: 6px;
+  background: #000;
+}
+
+.video-item .caption {
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title.is-1 {
+    font-size: 1.9rem;
+  }
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+pre {
+  background: #f5f5f5;
+}
+
+code {
+  color: #363636;
+  background: #f5f5f5;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+}
+
+pre code {
+  padding: 0;
+}
+
+.footer {
+  background-color: #fafafa;
+  padding: 2rem 1.5rem 2rem;
+}
